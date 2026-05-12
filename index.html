@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beija-Flor Basketball</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- ============ TELA INICIAL ============ -->
+  <div id="home-screen" class="screen active">
+    <div class="court-bg"></div>
+    <div class="home-content">
+      <h1 class="title-8bit">🏀 BEIJA-FLOR BASKETBALL 🏀</h1>
+      <p class="subtitle">Escolha seu jogo!</p>
+
+      <!-- CARDS DOS JOGOS -->
+      <div class="cards-container">
+        <div class="game-card" data-game="game1" data-msg="Arremesse a bola na cesta e faça o máximo de pontos! Use o mouse para mirar e clicar para lançar. Quanto mais cestas, mais aplausos!">
+          <div class="card-inner">
+            <div class="card-icon">🏀</div>
+            <h2>Arremesso</h2>
+            <p>Acerte a cesta!</p>
+          </div>
+        </div>
+        <div class="game-card" data-game="game2" data-msg="Pule para defender! O medidor de força vai de um lado para o outro. Clique no momento certo quando estiver no verde para pular com força máxima e bloquear o arremesso!">
+          <div class="card-inner">
+            <div class="card-icon">🛡️</div>
+            <h2>Defesa</h2>
+            <p>Pule e bloqueie!</p>
+          </div>
+        </div>
+        <div class="game-card" data-game="game3" data-msg="Personalize sua camiseta NBA! Escolha o time por divisão, selecione regata ou manga, adicione seu nome e número. No final, veja sua camiseta brilhando!">
+          <div class="card-inner">
+            <div class="card-icon">👕</div>
+            <h2>Camiseta</h2>
+            <p>Crie a sua!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL DE MENSAGEM DOS CARDS ============ -->
+  <div id="card-modal" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close-btn">&times;</button>
+      <div class="modal-icon" id="modal-icon"></div>
+      <h2 id="modal-title"></h2>
+      <p id="modal-msg"></p>
+      <button class="btn-play" id="modal-play-btn">JOGAR!</button>
+    </div>
+  </div>
+
+  <!-- ============ JOGO 1 - ARREMESSO ============ -->
+  <div id="game1-screen" class="screen">
+    <div class="game-header">
+      <button class="btn-back" onclick="goHome()">← Voltar</button>
+      <div class="score-display">Pontos: <span id="g1-score">0</span></div>
+    </div>
+    <canvas id="game1-canvas"></canvas>
+    <div id="applause-overlay" class="applause hidden">
+      <div class="applause-text">👏👏👏 CESTA! 👏👏👏</div>
+      <div class="applause-emojis"></div>
+    </div>
+  </div>
+
+  <!-- ============ JOGO 2 - DEFESA ============ -->
+  <div id="game2-screen" class="screen">
+    <div class="game-header">
+      <button class="btn-back" onclick="goHome()">← Voltar</button>
+      <div class="score-display">Bloqueios: <span id="g2-score">0</span></div>
+    </div>
+    <canvas id="game2-canvas"></canvas>
+  </div>
+
+  <!-- ============ JOGO 3 - PERSONALIZAR CAMISETA ============ -->
+  <div id="game3-screen" class="screen">
+    <div class="game-header">
+      <button class="btn-back" onclick="goHome()">← Voltar</button>
+      <h2 class="game-title">Personalize sua Camiseta</h2>
+    </div>
+
+    <div class="jersey-app">
+      <!-- Seleção de divisão e time -->
+      <div class="jersey-sidebar" id="jersey-sidebar">
+        <h3>Escolha a Divisão</h3>
+        <div class="division-tabs" id="division-tabs"></div>
+        <div class="teams-list" id="teams-list"></div>
+
+        <div class="jersey-options">
+          <h3>Opções</h3>
+          <div class="option-group">
+            <label>Estilo:</label>
+            <select id="jersey-style">
+              <option value="tank">Regata</option>
+              <option value="sleeve">Com Manga</option>
+            </select>
+          </div>
+          <div class="option-group">
+            <label>Seu Nome:</label>
+            <input type="text" id="jersey-name" placeholder="SEU NOME" maxlength="15">
+          </div>
+          <div class="option-group">
+            <label>Seu Número:</label>
+            <input type="number" id="jersey-number" placeholder="00" min="0" max="99">
+          </div>
+          <button class="btn-finish" id="btn-finish-jersey">✨ Ver Resultado Final ✨</button>
+        </div>
+      </div>
+
+      <!-- Preview da camiseta -->
+      <div class="jersey-preview">
+        <div class="jersey-view-tabs">
+          <button class="view-tab active" data-view="front">Frente</button>
+          <button class="view-tab" data-view="back">Costas</button>
+        </div>
+        <canvas id="jersey-canvas" width="500" height="650"></canvas>
+      </div>
+    </div>
+
+    <!-- Modal resultado final -->
+    <div id="jersey-result-modal" class="modal hidden">
+      <div class="modal-content jersey-result">
+        <button class="modal-close" onclick="document.getElementById('jersey-result-modal').classList.add('hidden')">×</button>
+        <h2>✨ Sua Camiseta Está Pronta! ✨</h2>
+        <div class="result-jerseys">
+          <div class="result-side">
+            <h3>Frente</h3>
+            <canvas id="result-front-canvas" width="320" height="420"></canvas>
+          </div>
+          <div class="result-side">
+            <h3>Costas</h3>
+            <canvas id="result-back-canvas" width="320" height="420"></canvas>
+          </div>
+        </div>
+        <div class="shine-effect"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/game1-basketball.js"></script>
+  <script src="js/game2-defense.js"></script>
+  <script src="js/game3-jersey.js"></script>
+</body>
+</html>
